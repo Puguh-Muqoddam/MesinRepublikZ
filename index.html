@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesin RepublikZ (@mesinrepublikz) | Literasi Kewargaan &amp; Ekonomi Politik Berbasis Data</title>
+  <meta name="description" content="Ruang edukasi kewargaan dan ekonomi politik Indonesia berbasis data primer. Membongkar cara kerja lembaga negara, perbandingan negara, ekonomi rakyat, alat interaktif Lab Warga, kiriman tulisan terbuka, dan media partner kampus.">
+  <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mrz-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Langsung ke isi utama</a>
+
+  <header class="site-header">
+    <div class="site-container">
+      <div class="glass-nav">
+        <a href="#atas" class="brand-wordmark" aria-label="Mesin RepublikZ, kembali ke atas">
+          <span class="brand-rule" aria-hidden="true">
+            <span class="rule-crimson"></span>
+            <span class="rule-ochre"></span>
+            <span class="rule-cobalt"></span>
+          </span>
+          <span class="brand-name">Mesin Republik<span class="brand-z">Z</span></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="#pilar">4 Pilar</a></li>
+            <li><a href="#lab-warga">Lab Warga</a></li>
+            <li><a href="#kontribusi">Kirim Tulisan</a></li>
+            <li><a href="#media-partner">Media Partner</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn-nav-control"
+            aria-label="Ubah tema tampilan"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+            </svg>
+            <span id="theme-toggle-label" class="theme-label">Malam</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="btn-nav-control mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 7h18M3 12h18M3 17h18"></path>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Navigasi ponsel" hidden>
+        <ul class="mobile-drawer-list">
+          <li><a href="#pilar">4 Pilar Konten</a></li>
+          <li><a href="#lab-warga">Lab Warga (Alat Interaktif)</a></li>
+          <li><a href="#kontribusi">Kirim Tulisan (Hak Cipta Penulis)</a></li>
+          <li><a href="#media-partner">Media Partner Kampus &amp; Lomba</a></li>
+        </ul>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn-primary btn-full" data-open-modal="tulisan" data-jalur="Jalur A">
+            Ajukan Tulisan
+          </button>
+          <button type="button" class="btn-secondary btn-full" data-open-modal="medpar">
+            Ajukan Media Partner
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" tabindex="-1">
+    <section id="atas" class="section-hero">
+      <div class="site-container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <p class="archival-dateline">
+              <span>@mesinrepublikz</span>
+              <span aria-hidden="true">/</span>
+              <span>Ruang Literasi Kewargaan &amp; Ekonomi Politik Indonesia</span>
+            </p>
+
+            <h1 class="hero-headline">
+              Membongkar cara kerja negara, <em class="headline-italic">mencari jalan keluar.</em>
+            </h1>
+
+            <p class="hero-lead">
+              Mesin RepublikZ adalah kanal edukasi independen berbasis data primer untuk memutus sikap pasrah bahwa warga tidak punya daya ubah. Kami memetakan kewenangan lembaga negara, menguji kebijakan dengan angka nyata, dan menyandingkannya dengan praktik baik negara lain agar diskusi publik bergerak menuju perbaikan sistem.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#lab-warga" class="btn-primary">Buka Lab Warga</a>
+              <button type="button" class="btn-secondary" data-open-modal="tulisan" data-jalur="Jalur A">
+                Kirim Tulisan Anda
+              </button>
+            </div>
+
+            <div class="channel-strip" aria-label="Tautan cepat kanal resmi Mesin RepublikZ">
+              <p class="channel-strip-heading">Kanal resmi @mesinrepublikz</p>
+              <ul class="channel-grid">
+                <li>
+                  <a
+                    href="https://www.instagram.com/mesinrepublikz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card"
+                  >
+                    <span class="channel-top">
+                      <span class="channel-name">Instagram</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8"></path>
+                      </svg>
+                    </span>
+                    <span class="channel-desc">Carousel riset &amp; Story Media Partner</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@mesinrepublikz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card"
+                  >
+                    <span class="channel-top">
+                      <span class="channel-name">TikTok</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8"></path>
+                      </svg>
+                    </span>
+                    <span class="channel-desc">Video pendek bedah kebijakan</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://mesinrepublikz.substack.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card"
+                  >
+                    <span class="channel-top">
+                      <span class="channel-name">Substack</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8"></path>
+                      </svg>
+                    </span>
+                    <span class="channel-desc">Arsip utama Catatan RepublikZ</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://medium.com/@mesinrepublikz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="channel-card"
+                  >
+                    <span class="channel-top">
+                      <span class="channel-name">Medium</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8"></path>
+                      </svg>
+                    </span>
+                    <span class="channel-desc">Etalase pencarian esai kanonis</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="manifesto-folio" aria-label="Prinsip redaksi Mesin RepublikZ">
+            <div class="tricolor-bar" aria-hidden="true">
+              <span class="rule-crimson"></span>
+              <span class="rule-ochre"></span>
+              <span class="rule-cobalt"></span>
+            </div>
+
+            <div class="manifesto-body">
+              <p class="folio-kicker">Kompas Redaksi</p>
+
+              <blockquote class="axiom-quote">
+                <p>&ldquo;Human can die, but Idea will not die.&rdquo;</p>
+              </blockquote>
+
+              <p class="folio-note">
+                Gagasan tata kelola yang baik harus melampaui usia figur politik lewat aturan main yang transparan dan bisa diaudit warga.
+              </p>
+
+              <dl class="commitment-list">
+                <div class="commitment-item">
+                  <dt>Independen &amp; non-partisan</dt>
+                  <dd>Mengkritik sistem, regulasi, anggaran, dan insentif lembaga tanpa terikat partai atau label kubu mana pun.</dd>
+                </div>
+                <div class="commitment-item">
+                  <dt>Data primer &amp; aman hukum</dt>
+                  <dd>Setiap klaim bersumber pada UU, APBN, BPS, World Bank, atau jurnal ilmiah terverifikasi dengan penyaringan UU ITE.</dd>
+                </div>
+                <div class="commitment-item">
+                  <dt>Ritme 1-2 riset inti per bulan</dt>
+                  <dd>Mengutamakan kedalaman verifikasi dan keberlanjutan jangka panjang daripada mengejar volume unggahan harian.</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilar" class="section-pillars">
+      <div class="site-container">
+        <div class="pillars-layout">
+          <div class="pillars-intro">
+            <p class="section-index">Bagian 01 / Peta Topik</p>
+            <h2 class="section-heading">Empat pilar isi yang saling menyambung</h2>
+            <p class="section-summary">
+              Setiap riset dipecah terukur agar ramah di layar ponsel sekaligus tetap punya rujukan lengkap. Konten visual di Instagram dan TikTok memperkenalkan inti masalah, sementara esai panjang di Catatan RepublikZ memuat data, metode, dan sumber hukumnya secara utuh.
+            </p>
+            <p class="section-note">
+              Seluruh edisi bahasa Indonesia ditulis jernih untuk pembaca kota hingga kampung tanpa campur aduk bahasa obrolan, sambil mempertahankan istilah teknis presisi dalam cetak miring beserta penjelasannya.
+            </p>
+          </div>
+
+          <ol class="pillar-ledger">
+            <li class="pillar-row">
+              <span class="pillar-num" aria-hidden="true">01</span>
+              <div class="pillar-content">
+                <h3 class="pillar-title">Lembaga Negara 101</h3>
+                <p class="pillar-desc">
+                  Peta kewenangan nyata DPR, MK, BPK, BI, OJK, Ombudsman, Pemerintah Daerah, hingga Musyawarah Perencanaan Pembangunan desa. Fokus pada batas kuasa tiap lembaga dan jalur hak sipil yang benar-benar bisa digunakan warga.
+                </p>
+                <details class="pillar-disclosure">
+                  <summary>Lihat contoh bahasan awal</summary>
+                  <ul class="topic-list">
+                    <li>Lima tuas kuasa warga negara yang jarang diajarkan di kelas kewarganegaraan.</li>
+                    <li>Peta kewenangan MK, BPK, dan Ombudsman dalam mengawasi keputusan negara.</li>
+                  </ul>
+                </details>
+              </div>
+            </li>
+
+            <li class="pillar-row">
+              <span class="pillar-num" aria-hidden="true">02</span>
+              <div class="pillar-content">
+                <h3 class="pillar-title">Benchmarking Negara</h3>
+                <p class="pillar-desc">
+                  <em>Benchmarking</em> (perbandingan kebijakan antarnegara) terhadap negara berkembang maupun maju seperti India, Brasil, Malaysia, Korea Selatan, dan Nordik. Tujuannya menunjukkan bukti nyata bahwa perbaikan kelembagaan bukan angan-angan.
+                </p>
+                <details class="pillar-disclosure">
+                  <summary>Lihat contoh bahasan awal</summary>
+                  <ul class="topic-list">
+                    <li>Belajar tata kelola persetujuan data keuangan dari India, Brasil, dan Malaysia untuk pedagang QRIS.</li>
+                    <li>Perbandingan skema rabatan zakat terhadap pajak di Malaysia dan peluang <em>CoreTax</em> di Indonesia.</li>
+                  </ul>
+                </details>
+              </div>
+            </li>
+
+            <li class="pillar-row">
+              <span class="pillar-num" aria-hidden="true">03</span>
+              <div class="pillar-content">
+                <h3 class="pillar-title">Ekonomi Rakyat &amp; Data</h3>
+                <p class="pillar-desc">
+                  Menerjemahkan angka makro seperti <em>tax-to-GDP ratio</em> (rasio penerimaan pajak terhadap ukuran ekonomi nasional), anggaran perlindungan sosial, dan <em>event study</em> (uji reaksi pasar terhadap kebijakan) ke realitas warung, UMKM, ongkir, upah, dan harga kebutuhan pokok.
+                </p>
+                <details class="pillar-disclosure">
+                  <summary>Lihat contoh bahasan awal</summary>
+                  <ul class="topic-list">
+                    <li>Sinergi anggaran perlindungan sosial APBN dengan data zakat produktif BAZNAS.</li>
+                    <li>Membaca dampak kebijakan PPN 12% pada saham konsumen lewat data pasar, bukan sekadar emosi.</li>
+                  </ul>
+                </details>
+              </div>
+            </li>
+
+            <li class="pillar-row pillar-row-featured">
+              <span class="pillar-num pillar-num-cobalt" aria-hidden="true">04</span>
+              <div class="pillar-content">
+                <div class="pillar-header-line">
+                  <h3 class="pillar-title">Catatan RepublikZ (ID &amp; Global EN)</h3>
+                  <span class="archival-tag tag-cobalt">Substack &amp; Medium</span>
+                </div>
+                <p class="pillar-desc">
+                  Kolom esai mendalam yang menjadi kantor pusat arsip riset Mesin RepublikZ di Substack dan dicerminkan secara kanonis ke Medium. Terbagi rapi ke dalam dua jalur bahasa murni agar tidak rancu:
+                </p>
+                <div class="edition-split">
+                  <div class="edition-box">
+                    <h4>Edisi Indonesia</h4>
+                    <p>Esai lengkap 1-2 kali per bulan berbahasa Indonesia utuh, termasuk naskah penulis tamu terpilih.</p>
+                  </div>
+                  <div class="edition-box">
+                    <h4>Global English Edition</h4>
+                    <p>Esai bahasa Inggris murni berkala yang membawa kajian ekonomi politik Indonesia ke pembaca global.</p>
+                  </div>
+                </div>
+                <div class="pillar-links">
+                  <a href="https://mesinrepublikz.substack.com/" target="_blank" rel="noopener noreferrer" class="text-link">
+                    Baca arsip di Substack
+                  </a>
+                  <a href="https://medium.com/@mesinrepublikz" target="_blank" rel="noopener noreferrer" class="text-link">
+                    Buka etalase Medium
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-warga" class="section-lab">
+      <div class="site-container">
+        <div class="lab-header">
+          <div>
+            <p class="section-index lab-index">Bagian 02 / Alat Interaktif</p>
+            <h2 class="section-heading lab-heading">Lab Warga: uji kebijakan langsung dengan simulasi</h2>
+          </div>
+          <p class="lab-intro">
+            Selain artikel dan infografik, Mesin RepublikZ menyiapkan perangkat web sederhana agar pembaca dapat mencoba sendiri simulasi aturan main dan data riset tanpa harus membuka perangkat lunak statistik.
+          </p>
+        </div>
+
+        <div class="lab-controls" role="region" aria-label="Penyaring daftar alat Lab Warga">
+          <div class="lab-filter-group" role="group" aria-label="Saring berdasarkan status ketersediaan">
+            <button type="button" class="filter-btn is-active" data-lab-filter="all" aria-pressed="true">
+              Semua (3)
+            </button>
+            <button type="button" class="filter-btn" data-lab-filter="live" aria-pressed="false">
+              Tersedia (1)
+            </button>
+            <button type="button" class="filter-btn" data-lab-filter="upcoming" aria-pressed="false">
+              Dalam Pengembangan (2)
+            </button>
+          </div>
+
+          <div class="lab-search-wrap">
+            <label for="lab-search-input" class="sr-only">Cari alat di Lab Warga</label>
+            <input
+              type="search"
+              id="lab-search-input"
+              class="lab-search-input"
+              placeholder="Cari topik, mis. QRIS, pajak, atau zakat..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <p id="lab-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+        <div id="lab-grid-container" class="lab-showcase">
+          <article class="lab-flagship" data-lab-item data-status="live" data-keywords="qris umkm warung bank kredit account aggregator india brasil malaysia consent governance">
+            <div class="lab-flagship-main">
+              <div class="lab-meta-row">
+                <span class="archival-tag tag-ochre">Tersedia Sekarang</span>
+                <span class="lab-category">Alat Unggulan / Infrastruktur Pembayaran Digital</span>
+              </div>
+
+              <h3 class="lab-flagship-title">QRIS Consent Governance Simulator</h3>
+
+              <p class="lab-flagship-desc">
+                Pedagang warung memakai QRIS setiap hari, tetapi riwayat transaksinya sering tidak terbaca sebagai bukti kelayakan kredit di bank. Simulator interaktif ini membedah arsitektur persetujuan data (<em>consent governance</em>) dan memperlihatkan bagaimana kerangka <em>account aggregator</em> (sistem berbagi data keuangan berbasis izin pemilik) bekerja.
+              </p>
+
+              <div class="lab-flagship-actions">
+                <a
+                  href="https://qris-consent-governance.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ochre"
+                >
+                  <span>Buka Simulator QRIS</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8"></path>
+                  </svg>
+                </a>
+                <span class="lab-host-note">qris-consent-governance.vercel.app</span>
+              </div>
+            </div>
+
+            <div class="lab-flagship-aside">
+              <p class="lab-aside-heading">Tolok ukur lintas negara di dalam simulasi</p>
+              <dl class="benchmark-list">
+                <div class="benchmark-row">
+                  <dt>India</dt>
+                  <dd>Kerangka <em>Account Aggregator</em> dan arsitektur persetujuan data terbuka (DEPA).</dd>
+                </div>
+                <div class="benchmark-row">
+                  <dt>Brasil</dt>
+                  <dd>Integrasi pembayaran instan <em>Pix</em> dengan perlindungan data pribadi <em>LGPD</em>.</dd>
+                </div>
+                <div class="benchmark-row">
+                  <dt>Malaysia</dt>
+                  <dd>Standar berbagi data terbuka untuk memperluas akses pembiayaan usaha kecil.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <div class="lab-upcoming-grid">
+            <article class="lab-slot-card" data-lab-item data-status="upcoming" data-keywords="pajak zakat coretax uu hpp malaysia kalkulator fiskal">
+              <div class="lab-meta-row">
+                <span class="archival-tag tag-muted-dark">Dalam Pengembangan</span>
+                <span class="lab-category">Slot Riset 02 / Fiskal</span>
+              </div>
+              <h3 class="lab-slot-title">Kalkulator Sinergi Zakat &amp; CoreTax (UU HPP)</h3>
+              <p class="lab-slot-desc">
+                Simulasi dua lapis kebijakan fiskal: pajak progresif universal untuk seluruh warga negara serta perbandingan mekanisme kredit zakat terverifikasi pada sistem <em>CoreTax</em> terhadap praktik di Malaysia.
+              </p>
+              <p class="lab-slot-status-note">Status: penyusunan dataset dan validasi rumus pajak.</p>
+            </article>
+
+            <article class="lab-slot-card" data-lab-item data-status="upcoming" data-keywords="apbn baznas perlindungan sosial simba dtsen kemiskinan data">
+              <div class="lab-meta-row">
+                <span class="archival-tag tag-muted-dark">Dalam Pengembangan</span>
+                <span class="lab-category">Slot Riset 03 / Perlindungan Sosial</span>
+              </div>
+              <h3 class="lab-slot-title">Peta Sinergi APBN &amp; BAZNAS (SIMBA-DTSEN)</h3>
+              <p class="lab-slot-desc">
+                Penjelajah interaktif untuk melihat tumpang tindih dan celah integrasi antara data penerima perlindungan sosial pemerintah dengan program zakat produktif untuk menekan kemiskinan ekstrem.
+              </p>
+              <p class="lab-slot-status-note">Status: penyiapan protokol data terverifikasi sebelum rilis publik.</p>
+            </article>
+          </div>
+        </div>
+
+        <div id="lab-empty-state" class="lab-empty-state" hidden>
+          <p class="lab-empty-title">Tidak ada alat Lab Warga yang cocok dengan saringan ini.</p>
+          <p class="lab-empty-desc">Coba kata kunci lain atau kembalikan ke seluruh daftar untuk melihat simulator yang sudah tersedia dan slot riset mendatang.</p>
+          <button type="button" id="lab-reset-btn" class="btn-secondary-dark">
+            Tampilkan Semua Alat
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontribusi" class="section-contribute">
+      <div class="site-container">
+        <div class="contribute-header">
+          <div>
+            <p class="section-index">Bagian 03 / Ruang Kontributor Terbuka</p>
+            <h2 class="section-heading">Kirim tulisan Anda, hak cipta tetap 100% milik penulis</h2>
+          </div>
+          <div class="copyright-seal" aria-label="Jaminan hak cipta penulis">
+            <span class="seal-num">100%</span>
+            <span class="seal-text">Hak cipta utuh di tangan penulis asli</span>
+          </div>
+        </div>
+
+        <div class="guarantee-strip">
+          <div class="guarantee-item">
+            <h3>Tanpa pengalihan hak cipta</h3>
+            <p>Anda tetap bebas menayangkan, membukukan, atau menerbitkan ulang tulisan Anda di Medium pribadi, Substack pribadi, blog, maupun media lain.</p>
+          </div>
+          <div class="guarantee-item">
+            <h3>Lisensi adaptasi dapat dicabut</h3>
+            <p>Mesin RepublikZ hanya menerima izin non-eksklusif untuk mengadaptasi gagasan ke format visual. Anda berhak meminta revisi data atau penurunan kapan saja.</p>
+          </div>
+          <div class="guarantee-item">
+            <h3>Kredit wajib &amp; pratinjau tayang</h3>
+            <p>Nama dan akun Anda tampil di Slide 1, Kartu Sumber, atas <em>caption</em>, serta <em>link sticker</em> Story. Draf selalu dikirim untuk <em>pre-publish preview</em> (persetujuan pratinjau) sebelum tayang.</p>
+          </div>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card track-card-primary">
+            <div class="track-top-accent" aria-hidden="true"></div>
+            <div class="track-body">
+              <div class="track-head">
+                <span class="archival-tag tag-crimson">Jalur A / Rekomendasi Utama</span>
+                <h3>Adaptasi Tulisan Pribadi</h3>
+              </div>
+              <p class="track-audience">
+                Cocok bagi mahasiswa, pekerja muda, peneliti, atau penulis independen yang sudah menayangkan esai di <strong>Medium pribadi</strong>, <strong>Substack pribadi</strong>, atau jurnal/blog kampus.
+              </p>
+              <ul class="track-steps">
+                <li>Kirimkan tautan (URL) esai asli Anda yang sudah terbit.</li>
+                <li>Redaksi mengecek data primer dan keamanan hukum (UU ITE).</li>
+                <li>Jika lolos kurasi, kami adaptasi menjadi Carousel/Reel dengan kredit penuh, opsi <em>IG Collab</em>, dan tautan langsung menuju esai asli milik Anda.</li>
+              </ul>
+              <button type="button" class="btn-primary" data-open-modal="tulisan" data-jalur="Jalur A">
+                Ajukan Tautan Esai (Jalur A)
+              </button>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div class="track-body">
+              <div class="track-head">
+                <span class="archival-tag tag-ink">Jalur B / Penulis Tamu</span>
+                <h3>Terbit di Catatan RepublikZ</h3>
+              </div>
+              <p class="track-audience">
+                Cocok bagi penulis yang belum memiliki kanal Medium atau Substack sendiri, atau ingin naskah panjangnya terbit bersama di kolom <strong>Catatan RepublikZ</strong>.
+              </p>
+              <ul class="track-steps">
+                <li>Kirimkan tautan Google Docs (akses lihat), <code>.docx</code>, atau Markdown.</li>
+                <li>Naskah tayang dengan <em>byline</em> (nama penulis di tajuk) dan bio lengkap; hak cipta tetap 100% milik Anda.</li>
+                <li>Setelah pratinjau disetujui, inti tulisan diadaptasi ke Instagram dan TikTok dengan pencantuman kredit penuh.</li>
+              </ul>
+              <button type="button" class="btn-secondary" data-open-modal="tulisan" data-jalur="Jalur B">
+                Ajukan Naskah Tamu (Jalur B)
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="curation-bar" aria-label="Empat syarat kurasi tulisan">
+          <p class="curation-title">Syarat kurasi terbuka (beragam sudut pandang dipersilakan):</p>
+          <ul class="curation-list">
+            <li>Berbasis data primer, regulasi, jurnal, atau observasi lapangan yang jujur.</li>
+            <li>Kritis dan konstruktif, mengarahkan pembaca melihat akar sistem serta peluang perbaikan.</li>
+            <li>Mengkritik sistem dan kebijakan, bukan menyerang pribadi tanpa bukti hukum (aman UU ITE &amp; non-partisan).</li>
+            <li>Bahasa Indonesia jernih tanpa slang campur aduk; istilah teknis Inggris tetap cetak miring dengan penjelasan singkat.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="media-partner" class="section-medpar">
+      <div class="site-container">
+        <div class="medpar-layout">
+          <div class="medpar-scope">
+            <p class="section-index">Bagian 04 / Ekosistem Mahasiswa</p>
+            <h2 class="section-heading">Media Partner kampus &amp; lomba, 100% gratis</h2>
+            <p class="medpar-lead">
+              Kami mendukung organisasi mahasiswa, BEM/HIMA, kajian kebijakan, dan panitia lomba dari Universitas Airlangga (UNAIR), kampus Surabaya dan Jawa Timur, hingga kompetisi tingkat nasional.
+            </p>
+
+            <div class="feed-hygiene-box">
+              <h3>Aturan kebersihan tampilan utama</h3>
+              <p>
+                Agar <em>grid</em> utama <code>@mesinrepublikz</code> tetap fokus pada riset dan literasi, seluruh publikasi Media Partner standar ditayangkan khusus pada <strong>Instagram Stories</strong> serta tersimpan rapi di <strong>Highlight permanen Media Partner</strong> hingga acara selesai.
+              </p>
+            </div>
+
+            <dl class="medpar-facts">
+              <div>
+                <dt>Acara yang diterima</dt>
+                <dd>LKTI, Lomba Esai Nasional, <em>Policy Brief</em>, <em>Business/Economic Case</em>, debat mahasiswa, seminar publik kebijakan/ekonomi/hukum, serta program pemberdayaan UMKM.</dd>
+              </div>
+              <div>
+                <dt>Batas pengajuan</dt>
+                <dd>Minimal <strong>H-7</strong> sebelum tanggal tayang pertama dengan tautan Google Drive poster rasio <code>9:16</code> (Story) dan <code>4:5</code> (cadangan).</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="medpar-packages">
+            <article class="package-card">
+              <div class="package-head">
+                <h3>Paket Standar</h3>
+                <span class="archival-tag tag-cobalt">Gratis / Timbal Balik</span>
+              </div>
+              <dl class="package-terms">
+                <div>
+                  <dt>Fasilitas Mesin RepublikZ</dt>
+                  <dd>2x Instagram Story (H-14 atau H-7, lalu H-3 atau H-1 penutupan) lengkap dengan <em>link sticker</em> pendaftaran aktif, serta penyimpanan di Highlight Media Partner.</dd>
+                </div>
+                <div>
+                  <dt>Timbal balik panitia</dt>
+                  <dd>Mencantumkan logo Mesin RepublikZ pada pamflet resmi, menandai <code>@mesinrepublikz</code> di unggahan acara, dan mengajak 5-10 panitia mengikuti secara organik (bukan akun bot).</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="package-card">
+              <div class="package-head">
+                <h3>Paket Kolaborasi Konten</h3>
+                <span class="archival-tag tag-ink">Selektif / Lomba &amp; Seminar Besar</span>
+              </div>
+              <dl class="package-terms">
+                <div>
+                  <dt>Fasilitas Mesin RepublikZ</dt>
+                  <dd>Seluruh fasilitas Paket Standar ditambah 1x Carousel atau Reel kolaborasi (<em>Collab Post</em>) berisi materi edukasi terkait tema lomba atau metodologi, bukan pamflet acara mentah.</dd>
+                </div>
+                <div>
+                  <dt>Timbal balik panitia</dt>
+                  <dd>Seluruh timbal balik Paket Standar, penyebutan oleh MC pada pembukaan acara, dan opsi pengiriman ringkasan karya juara yang relevan untuk diangkat di Catatan RepublikZ.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <div class="medpar-cta-wrap">
+              <button type="button" class="btn-primary" data-open-modal="medpar">
+                Ajukan Media Partner
+              </button>
+              <p class="medpar-exclusion">
+                Kami tidak menerima promosi judi daring, pinjaman daring ilegal, konten SARA/kebencian, atau kampanye partisan partai politik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-wordmark">Mesin Republik<span class="brand-z">Z</span></p>
+          <p class="footer-tagline">Membongkar cara kerja negara, mencari jalan keluar.</p>
+          <p class="footer-legal">
+            Ruang edukasi kewargaan independen dan non-partisan. Kritik ditujukan pada sistem, regulasi, dan data anggaran, bukan serangan personal.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Tautan bagian dan kanal">
+          <div class="footer-group">
+            <h2 class="footer-group-title">Halaman Ini</h2>
+            <ul>
+              <li><a href="#pilar">4 Pilar Konten</a></li>
+              <li><a href="#lab-warga">Lab Warga</a></li>
+              <li><a href="#kontribusi">Kirim Tulisan</a></li>
+              <li><a href="#media-partner">Media Partner</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2 class="footer-group-title">Kanal Resmi</h2>
+            <ul>
+              <li><a href="https://www.instagram.com/mesinrepublikz/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@mesinrepublikz" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="https://mesinrepublikz.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a></li>
+              <li><a href="https://medium.com/@mesinrepublikz" target="_blank" rel="noopener noreferrer">Medium</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>@mesinrepublikz · Kolom esai Catatan RepublikZ · Hak cipta tulisan kontributor tetap 100% milik penulis.</p>
+        <a href="#atas" class="back-to-top">Kembali ke atas</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="submission-modal" class="glass-modal" aria-labelledby="modal-title" aria-describedby="modal-subtitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title">Susun Format Pengajuan</h2>
+          <p id="modal-subtitle" class="modal-subtitle">
+            Isi ringkas di bawah ini untuk menghasilkan format pesan resmi siap salin ke DM Instagram @mesinrepublikz.
+          </p>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn-icon-close" aria-label="Tutup jendela pengajuan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Pilih jenis pengajuan">
+        <button
+          type="button"
+          role="tab"
+          id="tab-tulisan"
+          class="modal-tab"
+          aria-selected="true"
+          aria-controls="panel-tulisan"
+          data-tab="tulisan"
+        >
+          Kirim Tulisan
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-medpar"
+          class="modal-tab"
+          aria-selected="false"
+          aria-controls="panel-medpar"
+          tabindex="-1"
+          data-tab="medpar"
+        >
+          Media Partner
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="panel-tulisan" role="tabpanel" aria-labelledby="tab-tulisan">
+          <form id="form-tulisan" class="composer-form" novalidate>
+            <div id="tulisan-error-summary" class="form-error-summary" role="alert" tabindex="-1" hidden></div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="tulisan-nama">Nama penulis atau nama pena <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="tulisan-nama" name="nama" autocomplete="name" placeholder="Nama lengkap atau nama pena Anda" required>
+                <p id="tulisan-nama-error" class="field-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="tulisan-ig">Handle Instagram (untuk kredit/tag) <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="tulisan-ig" name="ig" placeholder="@akunanda" required>
+                <p id="tulisan-ig-error" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="tulisan-jalur">Pilihan jalur <span class="req" aria-hidden="true">*</span></label>
+                <select id="tulisan-jalur" name="jalur">
+                  <option value="Jalur A">Jalur A: Adaptasi Tulisan Pribadi (Medium/Substack/Blog)</option>
+                  <option value="Jalur B">Jalur B: Penulis Tamu Catatan RepublikZ (Naskah Baru)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tulisan-url">Tautan tulisan atau Google Docs <span class="req" aria-hidden="true">*</span></label>
+                <input type="url" id="tulisan-url" name="url" placeholder="https://medium.com/@akun/judul-esai" required>
+                <p id="tulisan-url-error" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tulisan-ringkasan">Ringkasan gagasan &amp; sumber data utama (2-3 kalimat) <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="tulisan-ringkasan" name="ringkasan" rows="3" placeholder="Tuliskan inti gagasan dan sumber primer (mis. data BPS, UU, atau jurnal) yang Anda rujuk" required></textarea>
+              <p id="tulisan-ringkasan-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field checkbox-field">
+              <label class="checkbox-label">
+                <input type="checkbox" id="tulisan-izin" name="izin" required>
+                <span>Saya pemilik asli tulisan ini, hak cipta tetap 100% milik saya, dan saya memberi izin adaptasi non-eksklusif kepada Mesin RepublikZ dengan pencantuman kredit penuh serta pratinjau sebelum tayang.</span>
+              </label>
+              <p id="tulisan-izin-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Susun Format Kiriman</button>
+              <button type="reset" class="btn-ghost">Bersihkan Formulir</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="panel-medpar" role="tabpanel" aria-labelledby="tab-medpar" hidden>
+          <form id="form-medpar" class="composer-form" novalidate>
+            <div id="medpar-error-summary" class="form-error-summary" role="alert" tabindex="-1" hidden></div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="medpar-acara">Nama acara <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="medpar-acara" name="acara" placeholder="Nama lomba, seminar, atau diskusi" required>
+                <p id="medpar-acara-error" class="field-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="medpar-penyelenggara">Penyelenggara (kampus / organisasi) <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="medpar-penyelenggara" name="penyelenggara" placeholder="Nama BEM, HIMA, UKM, atau komunitas" required>
+                <p id="medpar-penyelenggara-error" class="field-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="medpar-kategori">Kategori &amp; tenggat pendaftaran <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="medpar-kategori" name="kategori" placeholder="Contoh: LKTI Nasional, tutup 20 Mei 2027" required>
+                <p id="medpar-kategori-error" class="field-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="medpar-paket">Pilihan paket</label>
+                <select id="medpar-paket" name="paket">
+                  <option value="Paket Standar (Gratis - Stories + Highlight)">Paket Standar (Gratis: 2x Story + Highlight)</option>
+                  <option value="Paket Kolaborasi Konten (Selektif - Collab Edukasi)">Paket Kolaborasi Konten (Selektif: +1x Collab Edukasi)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="medpar-drive">Tautan Google Drive materi (poster 9:16, 4:5, teks, tautan daftar) <span class="req" aria-hidden="true">*</span></label>
+              <input type="url" id="medpar-drive" name="drive" placeholder="https://drive.google.com/drive/folders/..." required>
+              <p id="medpar-drive-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field checkbox-field">
+              <label class="checkbox-label">
+                <input type="checkbox" id="medpar-setuju" name="setuju" required>
+                <span>Kami memahami publikasi Media Partner standar tayang di Instagram Stories dan Highlight Media Partner (bukan grid utama), serta menyetujui ketentuan timbal balik organik.</span>
+              </label>
+              <p id="medpar-setuju-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Susun Format Media Partner</button>
+              <button type="reset" class="btn-ghost">Bersihkan Formulir</button>
+            </div>
+          </form>
+        </div>
+
+        <section class="draft-output-well" aria-labelledby="draft-output-heading">
+          <div class="draft-output-head">
+            <h3 id="draft-output-heading">Pratinjau Pesan Siap Kirim</h3>
+            <span id="draft-state-label" class="draft-state-label">Belum disusun</span>
+          </div>
+
+          <div id="draft-empty-box" class="draft-placeholder">
+            Lengkapi formulir di atas lalu tekan tombol penyusunan. Format teks siap tempel untuk DM Instagram <code>@mesinrepublikz</code> akan muncul di kotak ini.
+          </div>
+
+          <div id="draft-loading-box" class="draft-placeholder" hidden>
+            Menyusun format pengajuan sesuai panduan redaksi...
+          </div>
+
+          <div id="draft-ready-box" hidden>
+            <label for="draft-preview-text" class="sr-only">Teks format pengajuan siap salin</label>
+            <textarea id="draft-preview-text" class="draft-textarea" rows="7" readonly></textarea>
+            <div class="draft-actions">
+              <button type="button" id="copy-draft-btn" class="btn-primary">Salin Draf Pengajuan</button>
+              <a
+                href="https://www.instagram.com/mesinrepublikz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                Buka DM @mesinrepublikz
+              </a>
+            </div>
+            <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

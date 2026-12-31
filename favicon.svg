@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mesin RepublikZ">
+  <rect width="64" height="64" rx="10" fill="#171717"/>
+  <rect x="0" y="0" width="22" height="5" fill="#9B2226"/>
+  <rect x="22" y="0" width="20" height="5" fill="#D99B26"/>
+  <rect x="42" y="0" width="22" height="5" fill="#1D4E89"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="26" fill="#F4EFE6" letter-spacing="-1">MZ</text>
+</svg>
